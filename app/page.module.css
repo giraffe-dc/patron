@@ -52,30 +52,33 @@
   /* background-color: #fff; */
   box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
   opacity: 1;
-
 }
 
 
 .circus{  
   top: 30%;
   left: 40%;
-  
-
 }
 
 .trail{  
   top: 70%;
   left: 80%;
-  
-
 }
 
 
 .bicycle{  
   top: 70%;
   left: 15%;
-  
+}
 
+.car{  
+  top: 40%;
+  left: 60%;
+}
+
+.foot{  
+  top: 70%;
+  left: 45%;
 }
 
 .linkHome{
@@ -117,17 +120,21 @@
   display: flex;
   }
 
-.stage h1 {
+.curvedTitle {
   position: absolute;
-  color: #120352;
-  font-size: 4rem;
-  margin-bottom: 1rem;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 60%;
   z-index: 50;
-  top: 16%;
-  right: 0;
-  left: 0;
-  margin: auto;
-  text-align: center
+}
+
+.curvedText {
+  fill: #120352;
+  font-size: 2.2rem;
+  font-weight: bold;
+  font-family: sans-serif;
 }
 
 .stage p {
@@ -159,6 +166,12 @@
   padding: 1rem;
   border-radius: 1rem;
 }
+
+.overlay h1 {
+  transform: rotate(45deg);
+      transform-origin: center;
+}
+
 
 .characters {
   display: flex;
@@ -198,8 +211,8 @@
 }
 
 .trafficLight {
-  width: 10rem;
-  height: 25rem;
+  width: 20rem;
+  height: 48rem;
   border: 2px solid #333;
   border-radius: 10px;
   margin: 1rem auto;
@@ -208,11 +221,16 @@
   justify-content: space-around;
   padding: 10px;
   background-color: #333;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
 }
 
 .light {
-  width: 8rem;
-  height: 8rem;
+  width: 18rem;
+  height: 18rem;
   border-radius: 50%;
   background-color: #ccc;
   transition: background-color 0.5s ease;
@@ -238,6 +256,25 @@
 .quiz li {
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
+}
+
+.dancer{
+display: flex;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+
+}
+
+.birthday{
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  color: #cf7815
+  
 }
 
 .items {
@@ -302,4 +339,12 @@
 
 .videoFadeIn {
   animation: fadeIn 1s ease-in;
+}
+
+.characterImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
 }

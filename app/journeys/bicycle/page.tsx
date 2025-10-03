@@ -9,11 +9,17 @@ export default function Bicycle() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [light, setLight] = useState('red');
   const [characterPosition, setCharacterPosition] = useState(0);
+  const [isLight, setIsLight] = useState(false);
+
 
   const handleDragFish = () => {
     if (fishes > 0) {
       setFishes(fishes - 1);
     }
+  };
+
+  const handleLightClick = () => {
+    setIsLight(!isLight);
   };
 
 
@@ -39,22 +45,22 @@ export default function Bicycle() {
 
   return (
     <div className={styles.stage}>
+    <video autoPlay muted loop className={`${styles.videoBg} ${styles.videoFadeIn}`}>
+          <source src="/bicycle.mp4" type="video/mp4" />
+        </video>
       <AudioPlayer src='/audio/rover.mp3' isPlaying={isPlaying} text='Велосипед' />
-      <AudioPlayer src='/audio/svitlofor.mp3' isPlaying={false} text='Світлофор' />
+      <AudioPlayer src='/audio/svitlofor.mp3' isPlaying={false} text='Світлофор' onPlay={handleLightClick}/>
 
       <div className={styles.player}>
       <AudioPlayer src='/audio/ПДР1.mp3' isPlaying={false} text='Патрон' />
       <AudioPlayer src='/audio/ПДР2.mp3' isPlaying={false} text='2' />
-      {/* <AudioPlayer src='/audio/ВП2.mp3' isPlaying={false} text='2' />
-      <AudioPlayer src='/audio/ВП3.mp3' isPlaying={false} text='3' />
-      <AudioPlayer src='/audio/ВП4.mp3' isPlaying={false} text='4' /> */}
       </div>
-      
+      {isLight && (
       <div className={styles.trafficLight}>
         <div className={`${styles.light} ${light === 'red' ? styles.red : ''}`}></div>
         <div className={`${styles.light} ${light === 'yellow' ? styles.yellow : ''}`}></div>
         <div className={`${styles.light} ${light === 'green' ? styles.green : ''}`}></div>
-      </div>
+      </div>)}
       {/* <p>Злови рибку! Перетягуй рибок з кошика у відро.</p>
       <div className={styles.gameArea}>
         <p>Залишилось рибок: {fishes}</p>

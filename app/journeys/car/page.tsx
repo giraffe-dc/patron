@@ -3,6 +3,8 @@ import { useState } from 'react';
 import styles from '../../page.module.css';
 import AudioPlayer from '../../components/AudioPlayer';
 import Link from 'next/link';
+import Slider from '../../components/Slider';
+import Image from 'next/image';
 
 export default function Car() {
   const items = [
@@ -17,6 +19,11 @@ export default function Car() {
   const [firstAidKit, setFirstAidKit] = useState<string[]>([]);
   const firstAidItems = ['бинт', 'пластир', 'йод', 'вода'];
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isBomb, setIsBomb] = useState(false);
+  const [isApt, setIsApt] = useState(false);
+
+  const slider1Images = ['/games.jpg', '/boocks.jpg', '/phone.jpg', '/box.jpg', '/bomb.jpg', '/drit.jpg'];
+  
 
   const handleItemClick = (safe: boolean) => {
     if (safe) {
@@ -34,36 +41,27 @@ export default function Car() {
 
   return (
     <div className={styles.stage}>
-      <AudioPlayer src='/Express_Journey_Track_5_Car.mp3' isPlaying={isPlaying} text='Автомобіль' />
-      <h1>Автомобіль</h1>
-      <h3>Мінна небезпека</h3>
-      <p>Патрон показує картки на екрані. Визнач, безпечно чи небезпечно.</p>
-      <div className={styles.items}>
-        {items.map((item, index) => (
-          <div key={index} className={styles.item} onClick={() => handleItemClick(item.safe)}>
-            {item.name}
-          </div>
-        ))}
-      </div>
-      <hr style={{ margin: '2rem 0' }} />
-      <h3>Перша допомога</h3>
-      <p>Збери аптечку! Перетягни правильні предмети.</p>
-      <div className={styles.items}>
-        {['іграшка', "м'яч", 'бинт', 'пластир', 'йод', 'вода'].map((item, index) => (
-          <div key={index} draggable onDragStart={() => handleDragToFirstAid(item)} className={styles.item}>
-            {item}
-          </div>
-        ))}
-      </div>
-      <div className={styles.gameArea} style={{ height: '150px' }}>
-        <h4>Аптечка:</h4>
-        <p>{firstAidKit.join(', ')}</p>
-      </div>
-      {firstAidKit.length === firstAidItems.length && (
-        <Link href="/journeys/on_foot" className={styles.link}>
-          Далі
+     <video autoPlay muted loop className={`${styles.videoBg} ${styles.videoFadeIn}`}>
+          <source src="/car.mp4" type="video/mp4" />
+        </video>
+      <AudioPlayer src='/audio/avto.mp3' isPlaying={isPlaying} text='Автомобіль' />
+      <AudioPlayer src='/audio/11ss.mp3' isPlaying={false} text='Небезпека' onPlay={()=>{setIsBomb(!isBomb)}}/>
+      <AudioPlayer src='/audio/11.mp3' isPlaying={false} text='Аптечка' onPlay={()=>{setIsApt(!isApt)}} />
+      
+      {isBomb && (
+      <div className={styles.dancer}>
+      
+      <Slider images={slider1Images} />
+      
+      </div>)}
+      {isApt && (
+      <Image src={'/aptechka.jpg'} width={500} height={800} alt='Аптечка'/>)}
+      
+      
+        <Link href="/" className={styles.linkHome}>
+          На карту!
         </Link>
-      )}
+      
     </div>
   );
 }

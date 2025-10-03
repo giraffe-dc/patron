@@ -4,10 +4,11 @@ import { useState, useEffect, useRef } from 'react';
 interface AudioPlayerProps {
   src: string;
   isPlaying: boolean;
+  onPlay?: (src: string) => void;
   text:string
 }
 
-const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, isPlaying: isPlayingProp, text}) => {
+const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, isPlaying: isPlayingProp, onPlay,text }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -59,6 +60,9 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, isPlaying: isPlayingProp
       } else {
         audioRef.current.play().catch(error => console.error("Audio play failed:", error));
         setIsPlaying(true);
+        if (onPlay) {
+          onPlay(src);
+        }
       }
     }
   };
